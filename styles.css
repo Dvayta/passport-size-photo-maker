@@ -1,0 +1,273 @@
+:root {
+  color-scheme: light;
+  font-family: "Fraunces", "Georgia", serif;
+  background: radial-gradient(circle at top, #f6f2ec, #efe6da 65%, #e5d7c8);
+  color: #2d2a26;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  margin: 0 0 12px;
+  color: #7b6f63;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.subhead {
+  margin: 0;
+  max-width: 480px;
+  line-height: 1.5;
+  color: #4b433b;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 12px 20px;
+  background: #fff7ee;
+  padding: 16px 20px;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(70, 50, 20, 0.12);
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spec span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #8b7b6b;
+}
+
+.spec strong {
+  font-size: 18px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: 32px;
+}
+
+.controls {
+  background: #fffaf4;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(70, 50, 20, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.file {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.file input {
+  padding: 10px;
+  background: #f7efe5;
+  border: 1px solid #e1d1bd;
+  border-radius: 10px;
+}
+
+.sample {
+  border: 1px solid #e7d9c7;
+  border-radius: 16px;
+  padding: 12px;
+  background: #fff4e7;
+  display: grid;
+  gap: 10px;
+}
+
+.sample-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #4b433b;
+}
+
+.sample-header button {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #a28b73;
+  background: #fff;
+  color: #4b433b;
+  font-size: 12px;
+}
+
+.sample-header button:hover {
+  background: #f8efe3;
+}
+
+.sample img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #e0cfbc;
+  background: #f7f7f7;
+}
+
+.sample-note {
+  margin: 0;
+  font-size: 12px;
+  color: #6c5f53;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.control input[type="range"] {
+  width: 100%;
+}
+
+.control input[type="number"],
+.control input[type="color"] {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e1d1bd;
+  background: #fff;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.swatches button {
+  width: 100%;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #d4c1ab;
+  background: #fff;
+}
+
+.swatches button:focus-visible {
+  outline: 2px solid #2e2a26;
+  outline-offset: 2px;
+}
+
+.button-row {
+  display: grid;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #2e2a26;
+  background: #2e2a26;
+  color: #fffaf4;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #47403a;
+}
+
+.meta {
+  font-size: 13px;
+  color: #645a50;
+  line-height: 1.4;
+}
+
+.canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.canvas-stack {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 35 / 50;
+  border-radius: 16px;
+  border: 2px solid rgba(45, 42, 38, 0.2);
+  box-shadow: 0 20px 50px rgba(70, 50, 20, 0.18);
+  background: #f7f7f7;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.canvas-stack canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#overlayCanvas {
+  pointer-events: none;
+}
+
+.hint {
+  max-width: 420px;
+  text-align: center;
+  font-size: 14px;
+  color: #5f574f;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .controls {
+    order: 2;
+  }
+}

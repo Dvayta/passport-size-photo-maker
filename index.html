@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passport Photo Cropper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">35mm x 50mm passport crop</p>
+          <h1>Passport Photo Cropper</h1>
+          <p class="subhead">
+            Upload your photo, drag to position, and match the 10mm top margin and 29mm head height guides.
+          </p>
+        </div>
+        <div class="specs">
+          <div class="spec">
+            <span>Width</span>
+            <strong>35mm</strong>
+          </div>
+          <div class="spec">
+            <span>Height</span>
+            <strong>50mm</strong>
+          </div>
+          <div class="spec">
+            <span>Top Margin</span>
+            <strong>10mm</strong>
+          </div>
+          <div class="spec">
+            <span>Head Height</span>
+            <strong>29mm</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="controls">
+          <label class="file">
+            <span>Upload photo</span>
+            <input type="file" id="fileInput" accept="image/*" />
+          </label>
+
+          <div class="sample">
+            <div class="sample-header">
+              <span>Try a sample</span>
+              <button id="loadSampleBtn" type="button">Load sample</button>
+            </div>
+            <img id="samplePreview" alt="Sample portrait preview" />
+            <p class="sample-note">Use this to see how the guides and background removal behave.</p>
+          </div>
+
+          <label class="toggle">
+            <input type="checkbox" id="removeBg" />
+            <span>Remove background</span>
+          </label>
+
+          <div class="control">
+            <label for="zoom">Zoom</label>
+            <input type="range" id="zoom" min="10" max="300" value="100" />
+          </div>
+
+          <div class="control">
+            <label for="dpi">DPI</label>
+            <input type="number" id="dpi" value="300" min="72" max="600" />
+          </div>
+
+          <div class="control">
+            <label for="bg">Choose background color</label>
+            <input type="color" id="bg" value="#f7f7f7" />
+            <div class="swatches">
+              <button type="button" data-color="#ffffff" aria-label="White background"></button>
+              <button type="button" data-color="#f7f7f7" aria-label="Light gray background"></button>
+              <button type="button" data-color="#e3f2ff" aria-label="Soft blue background"></button>
+              <button type="button" data-color="#fce9e9" aria-label="Soft pink background"></button>
+              <button type="button" data-color="#eff8e8" aria-label="Soft green background"></button>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="centerBtn" type="button">Center X</button>
+            <button id="resetBtn" type="button">Reset</button>
+            <button id="removeImageBtn" type="button">Remove Image</button>
+            <button id="downloadJpegBtn" type="button">Download JPEG</button>
+          </div>
+
+          <div class="meta" id="meta"></div>
+        </div>
+
+        <div class="canvas-wrap">
+          <div class="canvas-stack">
+            <canvas id="photoCanvas" width="413" height="591"></canvas>
+            <canvas id="overlayCanvas" width="413" height="591"></canvas>
+          </div>
+          <div class="hint">
+            Drag to position. Match the head top with the top margin line, and chin near the head height line.
+            Downloads export the clean image without the guides.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
